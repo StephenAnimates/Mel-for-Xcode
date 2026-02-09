@@ -1,0 +1,237 @@
+			// so this sequence actually works, but only results in the first letter of the name
+			//Match = ("[a-zA-Z0-9_]");
+			
+			// this works even better, however if a number is preceded by a - then it is colored
+			// to look like an attribute
+			// also if the word is followed by some symbol like : ( { [ " then the match should stop at the symbol
+			//Match = ("[ \w]");
+
+			// well, this works too, but even though it's supposed to indicate "non-digit" characters, it still
+			// returns numbers
+			//Match = ("[ \D]");
+
+			// okay, now we're figuring this out a bit, the following will match:
+			// -add spineIKData; (but stop at the last upper case D
+			// but not:
+			// -p -0.229813
+			// or
+			// -longName "ikFkSpine"
+
+			//Match = ("[A-Z][\D]");
+
+			//  -add spineIK_HDL; (finds up to the D)
+			// ok, so it seems this pattern [A-Z]\D will find anything
+			// as long as it has a capitol letter with the D (and stops there)
+
+			// it matches: -add ik_JNT1; (to the upper case n)
+			// but not:  -longName "originalLength"
+
+			//Match = ("[A-Z]\N");
+
+			// this matches: ".originalLength") -lock false;
+			// but includes the ") at the end
+
+			//Match = ("[ \D]\N*");
+
+			// matches: .worldSpace[0]")
+
+			//Match = ("[ \D]*[ \W]");
+
+			//Match = ("[ \w]?[ \D]");
+
+
+			// damn this is messed up, so for the regular expressions to work, the first backslash is the escape,
+			// while the second is the actual flag, odd.
+
+			//Match = ("[\-|\.]*\\D");
+
+			// SUCCESS! now the start characters line isn't needed, but this seems to catch almost everything!
+			// at least it doesn't crash xcode
+			//Match = ("[?<=\-|\.]*[\\D]");
+
+			// getting so close now, got this to recognize all alpha characters preceded by a . or -, but the color
+			// coding ends once a space is entered, or a non-alpha character
+			//Match = ("^[\-\.]*[a-zA-Z]+$");
+
+			// getting closer, now it will recognize the white space, but then the next character will turn it off again
+			//Match = ("^[\-\.]*[a-zA-Z]*[ \w+]$");
+
+
+			//Match = ("^[\-\.][a-zA-Z]*[ \w+].*$");
+
+//Match = ("^[\-\.]([a-zA-Z+]).*$");
+// crashes
+
+//Match = ("^[\-\.]([a-zA-Z+]).$");
+//crashes
+
+//Match = ("^[\-\.]([a-zA-Z+])$");
+// works, but only identifies the first character
+
+//Match = ("^[\-\.]([a-zA-Z]+)$");
+// works for the entire word, but then removes coloring after any other character
+
+//Match = ("^[\-\.]([a-zA-Z]+).$");
+//crashes
+
+//Match = ("^[\-\.]([a-zA-Z]+).*$");
+// crashes
+
+//Match = ("^[\-\.]([a-zA-Z]+)*.$");
+// crashes
+
+//Match = ("^[\-\.]([a-zA-Z]+)*$");
+// crashes
+
+//Match = ("^[-.]([a-zA-Z]+[ \b])$");
+// works but only if there is a space after the attribute
+
+//Match = ("^[-.]([a-zA-Z])+.$");
+// crashes
+
+//Match = ("^[-.]([a-zA-Z])+*$");
+// crashes
+
+//Match = ("^[-.]([a-zA-Z])+[ \t]$");
+// crashes
+
+//Match = ("^([-.])[ \ta-z].*$");
+// crashes
+
+//Match = ("^(\-)[ \ta-z].*$");
+// crashes
+
+//Match = ("^[^- \wa-z \t].*$");
+// works, but selects everything, BUT the attributes
+
+//Match = ("^#[ \wa-z].*$");
+// getting closer, this works seeming completely, but with a pound preceding, the problem is
+// that this will not recognize the . or - without a escape character, but this crashes
+
+//Match = ("^\t#[ \wa-z].*$");
+// okay, it seems that the \t before a set, will remove that set from the match
+
+//Match = ("^[ \-\. \wa-z].*$");
+// this should totally be easier!
+
+// how about doing a match BETWEEN characters?
+//Match = ("^([-.]+[a-zA-Z]*?[a-zA-Z])*[0-9]+[ \t\s]$");
+// still not working, funk this thing driving me crazy, something about combining the escaped characters and such.
+
+// here's what's frustrating, xcode isn't using a standard implementation of regex
+// so the folioing line would actually return the attribute: -longName
+//Match = ("[-.]+[a-zA-Z]+[a-zA-Z]");
+// yet in Xcode, it does not, and in fact grabs everything from the front of the line, completely incorrect.
+
+// this doesn't return anything as far as the attribute is concerned.
+//Match = ("^[-.]+[a-zA-Z]+[a-zA-Z]$");
+
+// it will return the appropriate coloring, if the - or . starts the line, and doesn't end with a space
+// which is completely contradictory for regular expressions
+//Match = ("^[-.]+[a-zA-Z]+[a-zA-Z]\");
+
+// this won't match anything either
+//Match = ("[-.]+[a-zA-Z]+[a-zA-Z]\");
+
+// the caret ^ should only be finding the attribute if it starts the line, yet it will color anything that is preceded by the - or .
+// no matter where it is in the line.
+
+// so it really seems the difficulty here is finding an exact match for a . or -
+// this should find all . (apparently it is treating it like a character, instead of a pattern)
+// what it does is finds the . then gets everything from the beginning of that line, interesting
+// Match = ("[.]");
+
+// similarly, this will find all - and go back to the beginning of the line, coloring it all
+// Match = ("[-]");
+
+// so this must just keep repeating the command?
+//Match = ("[^.]");
+
+// well, the + before the - adds the preceding
+//Match = ([ \w]+[-]");
+
+
+// so this "should" find a space, look for a - after it, and then include the following word
+//Match = ("[ \s][-]+[ \w]");
+// but it doesn't, lets just look for a letter
+
+// this works, but here's what was causing the crash, in mel there is a "match" command, which is a regular expression,
+// as soon as this finds that, it destroys itself! how do I get this to treat everything as if it were just plain text?
+//Match = ("^[-]+[a-zA-z]+[a-zA-z]","^[.]+[a-zA-z]+[a-zA-z]");
+
+// so how is the input string (the document) treated as a raw string?
+//Match = ("^[ \s][-].[a-zA-z]?","^[.]+[a-zA-z]+[a-zA-z]");
+
+//Match = ("^[-(?<= \s)]+[a-zA-z]+?","^[.]+[a-zA-z]+[a-zA-z]");
+
+
+// okay, well from testing (without the breaks with "match"), this should work
+//Match = ("(?<=[ \S\s]) \-+[a-zA-z]+|[.]+[a-zA-z]+");
+
+// but it doesn't, it finds the . but not the -
+// colors the: ".new" (without the quotes)
+// but doesn't color:  new -lost (at all)
+
+//Match = ("((?<=[ \S\s]) \-+[a-zA-z]+)|[.]+[a-zA-z]+");
+
+// this one colored the: ".new" (without the first quote but not the last one)
+// but doesn't color:  new -lost (at all)
+
+//Match = ("^[ \s\S]+((?<=[ \S]) \-+[a-zA-z]+)$");
+
+// finds the - preceded by a space: [ \s][-]
+// but in xcode, this gets the entire line up to the end of the -
+
+// finds the - preceded by a space, or a . with no other rules: [ \s][-]|[.]
+// but selects the entire line up to the last -
+
+// finds the - preceded by a space and followed by any alpha character, or a . and followed by any alpha character: [ \s][-]+[a-zA-Z]|[.]+[a-zA-Z]
+
+// finds the - preceded by a space and followed by any alpha character
+// or a . and followed by any alpha character,
+// as long as neither are preceded by a . or - : [ \s]((?<![-.])-)+[a-zA-Z]+|((?<![-.])\.)+[a-zA-Z]+
+
+
+// finds - preceded by a space, followed by a series of letters, immediately followed by a space: ([ \s]((?<![-.])-)[a-zA-Z]+[ \s])
+// finds . preceded by a space, followed by a series of letters, not immediately preceded by a . or a - : (?<![-.])[.][a-z](?![-.])
+
+//Match = ("[ \s][-][a-zA-Z]+?[ \s]");
+// doesn't work, selects from the beginning of the line
+
+// so this would work if match is based on GREP
+//Match = ("[ \s][-][a-zA-Z]*[a-zA-Z]");
+
+// so it's not, but the results that are returned, don't match any typical pattern regex, so what the hell is it based on?
+// it appears that xcode is based on PCRE (Perl Compatible Regular Expressions)
+// improved for . attribute: (?<![-.])[.][a-z]+(?![-.])
+
+
+// use: ((?<=[a-zA-z])[ \s]((?<![-.])-)[a-zA-Z]+[ \s])
+// this should be using a lookahead to find out if there are any characters preceding, but doesn't add them to the match
+
+
+
+
+
+
+^[-]+[a-zA-z]+[a-zA-z]
+// works (but will probably crash with a match command in the mel script)
+
+^((?<![-.])-)+[a-zA-z]+[a-zA-z]
+// works, but even matches without the leading space, and a following space
+
+
+^((?<![ \s-.])-)+[a-zA-z]+[a-zA-z]
+
+
+// try, and exclude and \d as well as .-
+^((?<![-. \d)-)+[a-zA-Z]+|((?<![-.])\.)+[a-zA-Z]+
+
+
+(?<=\\s)\\-+[a-zA-z]+[a-zA-z]
+
+
+
+// used for the timetable creation that was saved as a CSV file, to separate out the date, start, and end time
+Ref(\d+),(\d{2}/\d{2}/\d{4}) (\d{2}:\d{2}) - (\d{2}:\d{2}),\d{2}/\d{2}/\d{4} \d{2}:\d{2} - \d{2}:\d{2}
+Ref$1,$2,$3,$4

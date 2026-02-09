@@ -1,0 +1,350 @@
+{\rtf1\ansi\ansicpg1252\cocoartf1038\cocoasubrtf250
+{\fonttbl\f0\fnil\fcharset0 Menlo-Regular;}
+{\colortbl;\red255\green255\blue255;\red131\green108\blue40;\red170\green13\blue145;\red38\green71\blue75;
+\red28\green0\blue207;\red255\green0\blue0;\red0\green116\blue0;}
+\margl1440\margr1440\vieww15520\viewh22120\viewkind0
+\deftab560
+\pard\tx560\pardeftab560\ql\qnatural\pardirnatural
+
+\f0\fs22 \cf0 \CocoaLigature0 Match = ("[ \\s][-]");\cf2 \
+addAttr -longName "originalLength" -attributeType double -\cf0 keyable \cf3 true\cf0 ;\
+**coloring from start of line (wrong)\
+\
+Match = ("^[ \\s][-]");\
+\cf3 addAttr\cf0  -longName "originalLength" -attributeType \cf4 double\cf0  \cf5 -\cf0 keyable \cf3 true\cf0 ;\
+** no coloring\
+\
+Match = ("^[ \\s]+[-]");\
+\cf3 addAttr\cf0  -longName "originalLength" -attributeType \cf4 double\cf0  \cf5 -\cf0 keyable \cf3 true\cf0 ;\
+** no coloring\
+\
+Match = ("^[ \\s]+[-]+");\
+\cf3 addAttr\cf0  -longName "originalLength" -attributeType \cf4 double\cf0  \cf5 -\cf0 keyable \cf3 true\cf0 ;\
+** no coloring\
+\
+Match = ("^[ \\s][-]+");\
+\cf3 addAttr\cf0  -longName "originalLength" -attributeType \cf4 double\cf0  \cf5 -\cf0 keyable \cf3 true\cf0 ;\
+** no coloring\
+\
+Match = ("^[ \\s][-]+[a-zA-Z]");\
+\cf3 addAttr\cf0  -longName "originalLength" -attributeType \cf4 double\cf0  \cf5 -\cf0 keyable \cf3 true\cf0 ;\
+** no coloring\
+\
+Match = ("^[ \\s]+[-]+[a-zA-Z]+[a-zA-Z]");\
+\cf3 addAttr\cf0  -longName "originalLength" -attributeType \cf4 double\cf0  \cf5 -\cf0 keyable \cf3 true\cf0 ;\
+** no coloring\
+\
+\cf6 Match = ("^[-]+[a-zA-z]+[a-zA-z]");\cf0 \
+\cf3 addAttr\cf0  \cf2 -longName\cf0  "originalLength" \cf2 -attributeType\cf0  \cf4 double\cf0  \cf2 -keyable\cf0  \cf3 true\cf0 ;\
+\cf3 addAttr\cf2 -longName\cf0 "originalLength" \cf2 -attributeType\cf0  \cf4 double\cf0  \cf2 -keyable\cf0  \cf3 true\cf0 ;\
+** works, but only in the most ideal situations, it will identify an attribute even if it is directly following a command and no matter what follows it, better rules are needed.\
+\
+Match = ("^[ \\s]+[-]+[a-zA-z]+[a-zA-z]");\
+\cf3 addAttr\cf0  -longName "originalLength" -attributeType \cf4 double\cf0  \cf5 -\cf0 keyable \cf3 true\cf0 ;\
+** no coloring\
+\
+Match = ("^[ \\s][-]+[a-zA-z]+[a-zA-z]");\
+\cf3 addAttr\cf0  -longName "originalLength" -attributeType \cf4 double\cf0  \cf5 -\cf0 keyable \cf3 true\cf0 ;\
+** no coloring\
+\
+Match = ("^(((?<![-.])-)+[a-zA-Z]+)");\
+\cf3 addAttr\cf0  \cf2 -longName\cf0  "originalLength" \cf2 -attributeType\cf0  \cf4 double\cf0  \cf2 -keyable\cf0  \cf3 true\cf0 ;\
+** works, but still only in the most ideal situations, it will identify an attribute even if it is directly following a command and no matter what follows it, better rules are needed. This one will not recognize a . or - in front of the attribute, but still recognizes the attribute (not desired)\
+\
+Match = ("^((?<![-.])-)+[a-zA-z]+[a-zA-z]");\
+\cf3 addAttr\cf2 -longName\cf0  "originalLength" .\cf2 -attributeType\cf0  \cf4 double\cf0  -\cf2 -keyable\cf0  \cf3 true\cf0 ;\
+** so the problem with this one is, that it has the lookbehind, but all this does is eliminate the lookbehind character from the match, and still recognizes the colored selection, I think this is the same is the previous one\
+\
+The first discovery is that in an assertion, an backslashed character type is ignored, however adding a second backslash allows the character to be recognized. This may be due to the way that the match is run. However, this also seems to produce undesired results.\
+\
+trying to understand this:\
+Match = ("(?<=\\\\d\{3\})(?<!999)foo");\
+matches:\
+\cf2 new 222foo\
+\cf0 And matches:\
+\cf2 222foo\
+\cf0 But only if there's a space preceding (even if that space is deleted)\
+further the problem with this is that it consumes characters, meaning that the assertion (?<=) actually includes the characters in the assertion in the result, when truly it should not be doing this.\
+\
+So lets try this:\
+Match = ("(?<=\\\\w\{3\})foo");\
+this should find of only if its preceded by a 3 letter word, again this should not be consuming any characters, but it is.\
+foo\
+\cf2 newfoo\cf0 \
+ \cf2 newfoo\cf0 \
+\cf2 test newfoo\cf0 \
+\cf2 testnewfoo\
+\
+\cf0 now try this:\
+Match = ("(?<=\\\\s)foo");\
+this should have worked if "of" was preceded by a space, yet it did not\
+\
+And even when completely specifying the characters to leave out, they still are not left out.\
+Match = ("(?<=new)foo");\
+foo\
+\cf2 newfoo\cf0 \
+ \cf2 newfoo\cf0 \
+\cf2 test newfoo\cf0 \
+\cf2 testnewfoo\
+\
+\cf0 But specifying that the lookup fail when using a negative assertion, does seem to work. The following should match only of when new does not precede it. But not only does it select any other characters that do precede of (which is expected), it also selects characters that match form the beginning of the line (unexpected).\
+Match = ("(?<!new)foo");\cf2 \
+foo\cf0 \
+\cf2 testfoo\cf0 \
+\cf2 test foo\cf0 \
+\cf2 new foo\cf0 \
+newfoo\
+ newfoo\
+test newfoo\
+testnewfoo\
+\
+However, there might be something on the horizon here. Adding a negative assertion that is a space, allows only of to be selected if it is not automatically preceded by a space, this is as expected.\
+Match = ("(?<!\\\\s)(?<!new)foo");\
+\cf2 foo\cf0 \
+\cf2 testfoo\cf0 \
+test \cf2 foo\cf0 \
+new \cf2 foo\cf0 \
+newfoo\
+ newfoo\
+test newfoo\
+testnewfoo\
+\
+Maybe there's something here. Now looking for all occurrences of of, with the assertion that it's preceded by a space (including a new line)\
+Match = ("(?<!\\\\s)-foo");\
+\cf2 -foo\cf0 \
+\cf2 test-foo\cf0 \
+test \cf2 -foo\cf0 \
+\cf5 -\cf0 new foo\
+\cf5 -\cf0 newfoo\
+test newfoo\
+testnewfoo\
+\cf5 -\cf0 testnewfoo\
+\
+Almost there, the only thing the result is catching that is undesirable, is when the - is immediately following a word, while it no longer selects the word before, it still allows the selection after it.\
+Match = ("(?<!\\\\w)(?<!\\\\s)-foo");\
+\cf2 -foo\cf0 \
+test\cf2 -foo\cf0 \
+test \cf2 -foo\cf0 \
+\cf5 -\cf0 new foo\
+\cf5 -\cf0 newfoo\
+ newfoo\
+test newfoo\
+testnewfoo\
+\
+Well, something can't be worked out. Looking at the negative assertion of the word (instead of a space), results in the flip of the space. Find the occurrence that's immediately following characters without the space, as well as finding the one with a space, but selecting everything form the start of the line. These need to be combined somehow.\
+Match = ("(?<!\\\\w)-foo");\
+\cf2 -foo\cf0 \
+test\cf2 -foo\cf0 \
+\cf2 test -foo\cf0 \
+\cf5 -\cf0 new foo\
+\cf5 -\cf0 newfoo\
+ newfoo\
+test newfoo\
+testnewfoo\
+\
+\
+Match = ("(?<!\\\\s)(?<!\\\\w\\s)-foo");\
+\cf2 -foo\cf0 \
+\cf2 test-foo\cf0 \
+test \cf2 -foo\cf0 \
+\cf5 -\cf0 new foo\
+\cf5 -\cf0 newfoo\
+ newfoo\
+test newfoo\
+testnewfoo\
+\
+\
+Why does this select foo when it precedes a space followed by barbaz? It seems this is clearly not desirable to add foo to the selection. However, it is selecting on the other conditions.\
+Match = ("(?<=(?<!foo)bar)baz");\
+\cf2 barbaz\cf0 \
+foobarbaz\
+\cf2 foo barbaz\
+\
+\cf0 So it's greedy! Adding the ? after the greedy negative assertion, will correct this.\
+Match = ("(?<=(?<!foo.?)bar)baz");\cf2 \
+barbaz\cf0 \
+foobarbaz\
+foo \cf2 barbaz\cf0 \
+\
+Replacing the of, with a \\w, and the bar with a space yields no results, even though it should. With just the \\w, it does produce the same result as the one where it is replaced by the \\w.\
+Match = ("(?<=(?<!\\\\w.?)\\\\s.?)-baz");\
+\
+\
+These to produce similar results to one another:\
+Match = ("(?<!\\\\w.?)-foo");\
+Match = ("(?<!\\\\w)(?<!\\\\s)-foo");\
+\cf2 -foo\cf0 \
+test\cf2 -foo\cf0 \
+test \cf2 -foo\cf0 \
+\cf5 -\cf0 new foo\
+\cf5 -\cf0 newfoo\
+ newfoo\
+test newfoo\
+testnewfoo\
+\
+Match = ("(?<=(?<!\\\\w.?)[ \\s])-foo");\
+Match = ("(?<=(?<!\\\\w.?) \\s)-foo");\
+Match = ("(?<=(?<!\\\\w.?)\\s)-foo");\
+\
+\
+okay, another thing that makes no sense, supposedly \\w selects the word. \\w.? should mean any word, any character, non-greedy. So it seems that here the \\w has no effect. Because the word immediately before the match is selected as well.\
+Match = ("(?<!\\w.?)[-]foo");\
+\cf2 -foo\cf0 \
+\cf2 test-foo\cf0 \
+\cf2 test -foo\cf0 \
+\
+But the double escaped word \\\\w.? doesn't select the word immediately before the match, but does select the match. Based on the negative assertion, of should not be selected if it is preceded by a word.\
+Match = ("(?<!\\\\w.?)[-]foo");\
+\cf2 -foo\cf0 \
+test\cf2 -foo\cf0 \
+test \cf2 -foo\cf0 \
+\
+Yet, adding a positive assertion should indicate that of will only be selected if preceded by a space (using non-greedy). But this doesn't work either, it's doing the exact opposite, opting to select the match without a space.\
+Match = ("(?<=\\s.?)[-]foo");\
+\cf5 -\cf0 foo\
+\cf2 test-foo\cf0 \
+test \cf5 -\cf0 foo\
+\
+This one at least partially reflects the right match, at least it's selecting the one with a space, yet it selects the word before too.\
+Match = ("(?<=\\\\s.?)[-]foo");\
+\cf5 -\cf0 foo\
+test\cf5 -\cf0 foo\
+\cf2 test -foo\cf0 \
+\
+Turning this into a negative assertion doesn't produce the expected results either. It should find the match that has the space, yet doesn't add anything before the space to the match, but it does.\
+Match = ("(?<!\\s.?)[-]foo");\
+\cf2 -foo\cf0 \
+test\cf2 -foo\cf0 \
+\cf2 test -foo\cf0 \
+\
+With the double escaped s, the rule seems to flip, match the characters in the set and respect the space, but match the entire line without a space.\
+Match = ("(?<!\\\\s.?)[-]foo");\
+\cf2 -foo\cf0 \
+\cf2 test-foo\cf0 \
+test \cf2 -foo\cf0 \
+\
+\
+Anytime this seems to get close, something just doesn't work out. This one is another example, it will do everything, except "unmatch" if there's not a space. There must be a space for it to recognize the proper element. If it is coded perfectly, then it works. But it needs to fail if it is coded imperfectly. It needs to make sure there's a "space" between the - and the characters before. However, it does turn off when anything following is not a space.\
+Match = ("(?<![-.\\"a-zA-Z].?)[-]+[a-zA-z]+(?=[ \\\\s;])");\
+\cf3 addAttr\cf0  \cf2 -longName\cf0  "originalLength" \cf2 -attributeType\cf0  \cf4 double\cf0  \cf2 -keyable\cf0  \cf3 true\cf0 ;\
+\cf3 addAttr\cf2 -longName\cf0  "originalLength"\cf2 -attributeType\cf0  \cf4 double\cf0  \cf5 -\cf0 keyable" \cf3 true\cf0 ;\
+\
+\
+How can this recognize just the space before? This works on the ideal situation. But it fails on the imperfect, in \
+Match = ("(?<![ \\\\s].?)[-]+[a-zA-z]+(?=[ \\\\s;])");\
+\cf3 addAttr\cf0  \cf2 -longName\cf0  "originalLength" \cf2 -attributeType\cf0  \cf4 double\cf0  \cf2 -keyable\cf0  \cf3 true\cf0 ;\
+\cf2 addAttr-longName\cf0  \cf2 "originalLength"-attributeType\cf0  \cf4 double\cf0  \cf5 -\cf0 keyable" \cf3 true\cf0 ;\
+\
+\
+Match = ("(?<=[ \\\\s]).?[-]+[a-zA-z]+(?=[ \\\\s;])");\
+\
+\
+\
+Match = ("(?<!\\\\s)^(?>[-])[a-zA-Z]+(?=[ \\\\s;])");\
+\
+\
+Match = ("(?<!\\\\s)^(?>[-])[a-zA-Z]+");\
+\
+Okay, well this is about the best it's going to get right now. It is not ideal. The match is not identified until after a space is entered. Really it should start identifying the match right away, and if anything but the space is added, the match should disappear.\
+Match = ("(?<!\\\\s)^(?>[-])[a-zA-Z]+[a-zA-Z](?=[ \\\\s])");\
+\
+\
+Match = ("(?<!\\\\s)^(?>[-])[a-zA-Z]+[a-zA-Z](?>\\\\S)$");\
+\
+\
+Match = ("(?<!\\\\s)^(?>[-])[a-zA-Z]+[a-zA-Z](?>[^\\s])");\
+\cf3 addAttr\cf0  \cf2 -longName \cf0 "originalLength" \cf2 -attributeType \cf4 double\cf0  \cf2 -keyable \cf3 true\cf0 ;\
+\
+new \cf2 -lost \cf0 "test\
+\pard\tx560\pardeftab560\ql\qnatural\pardirnatural
+\cf7 // should match just -lost (and should end)\cf0 \
+\
+new \cf2 -lost"\cf0 test\
+\cf7 // should not match at all\cf0 \
+\
+new\cf2 -lost\cf0 \
+\cf7 // should not match at all\cf0 \
+\
+new \cf2 -lost \cf0 "test"\
+\cf7 // should match perfectly\cf0 \
+\
+-\cf5 -\cf0 n\
+\cf7 // should not match\cf0 \
+\
+\
+\
+Match = ("(?<!\\\\s)^(?>[-])[a-zA-Z]+[a-zA-Z]((?=\\\\S)|(?>[^\\s]))$");\
+\pard\tx560\pardeftab560\ql\qnatural\pardirnatural
+\cf3 addAttr\cf0  -longName "originalLength" -attributeType \cf4 double\cf0  \cf5 -\cf0 keyable \cf3 true\cf0 ;\
+\
+new -lost "test\
+\pard\tx560\pardeftab560\ql\qnatural\pardirnatural
+\cf7 // should match just -lost (and should end)\cf0 \
+\
+new -lost"test\
+\cf7 // should not match at all\cf0 \
+\
+new\cf2 -lost\cf0 \
+\cf7 // should not match at all\cf0 \
+\
+new -lost "test"\
+\cf7 // should match perfectly\cf0 \
+\
+-\cf5 -\cf0 n\
+\cf7 // should not match\cf0 \
+\
+Not quite...\
+Match = ("^(?>[-])[a-zA-Z]+[a-zA-Z](?=\\\\S)(?>[^\\s])$");\
+Match = ("(?<!\\\\s)^(?>\\s-)[a-zA-Z]+[a-zA-Z](?>[^\\s])");\
+Match = ("(?<!\\\\s)^(?>[\\\\s][-])[a-zA-Z]+[a-zA-Z](?>[^\\s])");\
+\
+theories:\
+use the caret to start the match, search for characters a-z followed by a space\
+Match = ("^[a-zA-Z](?<\\\\s)^(?>[-])[a-zA-Z]");\
+\
+\
+\pard\tx560\pardeftab560\ql\qnatural\pardirnatural
+
+\fs28 \cf0 new -lost "test
+\fs22 \
+\
+Match = ("(?<=\\\\w)(?>\\\\s)^[-]");\
+\cf2 addAttr -longName "originalLength" -attributeType double -\cf0 keyable \cf3 true\cf0 ;\
+\
+\cf2 new -\cf0 lost "test\
+\pard\tx560\pardeftab560\ql\qnatural\pardirnatural
+\cf7 // should match just -lost (and should end)\cf0 \
+\
+\pard\tx560\pardeftab560\ql\qnatural\pardirnatural
+\cf2 new -\cf0 lost"test\
+\pard\tx560\pardeftab560\ql\qnatural\pardirnatural
+\cf7 // should not match at all\cf0 \
+\
+new-lost\
+\cf7 // should not match at all\cf0 \
+\
+\pard\tx560\pardeftab560\ql\qnatural\pardirnatural
+\cf2 new -\cf0 lost "test"\
+\pard\tx560\pardeftab560\ql\qnatural\pardirnatural
+\cf7 // should match perfectly\cf0 \
+\
+\
+add a caret to start the line?\
+Match = ("(?<=\\\\w)(?>\\\\s)^[-]");\
+\
+\
+Here's the really funny thing, using Xcode's find function (and selecting regular expressions instead of the normal find command, the following results in correct matches. Of course the command doesn't work when used in the "match" command.\
+(?<=\\w\\s)[-][a-zA-Z]+(?=\\s)\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+\
+}

@@ -6,6 +6,12 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		DF2F60C22D19960700257061 /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DF2F60C12D19960600257061 /* Cocoa.framework */; };
+		DF2F60C42D19960700257061 /* XcodeKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = DF2F60C32D19960700257061 /* XcodeKit.framework */; };
+		DF2F60CE2D19960700257061 /* MelXcode.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = DF2F60BF2D19960600257061 /* MelXcode.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		DF2F609F2D19959E00257061 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -21,13 +27,47 @@
 			remoteGlobalIDString = DF2F608C2D19959D00257061;
 			remoteInfo = "Mel for Xcode";
 		};
+		DF2F60CC2D19960700257061 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = DF2F60852D19959D00257061 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = DF2F60BE2D19960600257061;
+			remoteInfo = MelXcode;
+		};
 /* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		DF2F60D32D19960700257061 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				DF2F60CE2D19960700257061 /* MelXcode.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		DF2F608D2D19959D00257061 /* Mel for Xcode.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Mel for Xcode.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		DF2F609E2D19959E00257061 /* Mel for XcodeTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Mel for XcodeTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		DF2F60A82D19959E00257061 /* Mel for XcodeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "Mel for XcodeUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		DF2F60BF2D19960600257061 /* MelXcode.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MelXcode.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		DF2F60C12D19960600257061 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = System/Library/Frameworks/Cocoa.framework; sourceTree = SDKROOT; };
+		DF2F60C32D19960700257061 /* XcodeKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XcodeKit.framework; path = Library/Frameworks/XcodeKit.framework; sourceTree = DEVELOPER_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		DF2F60CF2D19960700257061 /* Exceptions for "MelXcode" folder in "MelXcode" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = DF2F60BE2D19960600257061 /* MelXcode */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		DF2F608F2D19959D00257061 /* Mel for Xcode */ = {
@@ -43,6 +83,14 @@
 		DF2F60AB2D19959E00257061 /* Mel for XcodeUITests */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "Mel for XcodeUITests";
+			sourceTree = "<group>";
+		};
+		DF2F60C52D19960700257061 /* MelXcode */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				DF2F60CF2D19960700257061 /* Exceptions for "MelXcode" folder in "MelXcode" target */,
+			);
+			path = MelXcode;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -69,6 +117,15 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		DF2F60BC2D19960600257061 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DF2F60C22D19960700257061 /* Cocoa.framework in Frameworks */,
+				DF2F60C42D19960700257061 /* XcodeKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -78,6 +135,8 @@
 				DF2F608F2D19959D00257061 /* Mel for Xcode */,
 				DF2F60A12D19959E00257061 /* Mel for XcodeTests */,
 				DF2F60AB2D19959E00257061 /* Mel for XcodeUITests */,
+				DF2F60C52D19960700257061 /* MelXcode */,
+				DF2F60C02D19960600257061 /* Frameworks */,
 				DF2F608E2D19959D00257061 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -88,8 +147,18 @@
 				DF2F608D2D19959D00257061 /* Mel for Xcode.app */,
 				DF2F609E2D19959E00257061 /* Mel for XcodeTests.xctest */,
 				DF2F60A82D19959E00257061 /* Mel for XcodeUITests.xctest */,
+				DF2F60BF2D19960600257061 /* MelXcode.appex */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		DF2F60C02D19960600257061 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				DF2F60C12D19960600257061 /* Cocoa.framework */,
+				DF2F60C32D19960700257061 /* XcodeKit.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -102,10 +171,12 @@
 				DF2F60892D19959D00257061 /* Sources */,
 				DF2F608A2D19959D00257061 /* Frameworks */,
 				DF2F608B2D19959D00257061 /* Resources */,
+				DF2F60D32D19960700257061 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				DF2F60CD2D19960700257061 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				DF2F608F2D19959D00257061 /* Mel for Xcode */,
@@ -163,6 +234,28 @@
 			productReference = DF2F60A82D19959E00257061 /* Mel for XcodeUITests.xctest */;
 			productType = "com.apple.product-type.bundle.ui-testing";
 		};
+		DF2F60BE2D19960600257061 /* MelXcode */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DF2F60D02D19960700257061 /* Build configuration list for PBXNativeTarget "MelXcode" */;
+			buildPhases = (
+				DF2F60BB2D19960600257061 /* Sources */,
+				DF2F60BC2D19960600257061 /* Frameworks */,
+				DF2F60BD2D19960600257061 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				DF2F60C52D19960700257061 /* MelXcode */,
+			);
+			name = MelXcode;
+			packageProductDependencies = (
+			);
+			productName = MelXcode;
+			productReference = DF2F60BF2D19960600257061 /* MelXcode.appex */;
+			productType = "com.apple.product-type.xcode-extension";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -184,6 +277,9 @@
 						CreatedOnToolsVersion = 16.2;
 						TestTargetID = DF2F608C2D19959D00257061;
 					};
+					DF2F60BE2D19960600257061 = {
+						CreatedOnToolsVersion = 16.2;
+					};
 				};
 			};
 			buildConfigurationList = DF2F60882D19959D00257061 /* Build configuration list for PBXProject "Mel for Xcode" */;
@@ -203,6 +299,7 @@
 				DF2F608C2D19959D00257061 /* Mel for Xcode */,
 				DF2F609D2D19959E00257061 /* Mel for XcodeTests */,
 				DF2F60A72D19959E00257061 /* Mel for XcodeUITests */,
+				DF2F60BE2D19960600257061 /* MelXcode */,
 			);
 		};
 /* End PBXProject section */
@@ -223,6 +320,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		DF2F60A62D19959E00257061 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DF2F60BD2D19960600257061 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -253,6 +357,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		DF2F60BB2D19960600257061 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
@@ -265,6 +376,11 @@
 			isa = PBXTargetDependency;
 			target = DF2F608C2D19959D00257061 /* Mel for Xcode */;
 			targetProxy = DF2F60A92D19959E00257061 /* PBXContainerItemProxy */;
+		};
+		DF2F60CD2D19960700257061 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = DF2F60BE2D19960600257061 /* MelXcode */;
+			targetProxy = DF2F60CC2D19960700257061 /* PBXContainerItemProxy */;
 		};
 /* End PBXTargetDependency section */
 
@@ -509,6 +625,60 @@
 			};
 			name = Release;
 		};
+		DF2F60D12D19960700257061 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = MelXcode/MelXcode.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AE42FRQURJ;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MelXcode/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = MelXcode;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "Framemill.Mel-for-Xcode.MelXcode";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		DF2F60D22D19960700257061 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = MelXcode/MelXcode.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = AE42FRQURJ;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = MelXcode/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = MelXcode;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "Framemill.Mel-for-Xcode.MelXcode";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -544,6 +714,15 @@
 			buildConfigurations = (
 				DF2F60B92D19959E00257061 /* Debug */,
 				DF2F60BA2D19959E00257061 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		DF2F60D02D19960700257061 /* Build configuration list for PBXNativeTarget "MelXcode" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DF2F60D12D19960700257061 /* Debug */,
+				DF2F60D22D19960700257061 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

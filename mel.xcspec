@@ -1,0 +1,20 @@
+/*
+	mel.xcspec: Xcode file type for maya mel
+	Copyright 2010 Stephen Studyvin.
+
+	This file establishes the .mel filetype recognition in xcode
+
+	Place this file in directory:
+	~/Library/Application Support/Developer/Shared/Xcode/Specifications/
+	If this directory doesn't exist, create one
+*/
+(
+	{
+		Type = FileType;
+		Identifier = sourcecode.mel;
+		BasedOn = sourcecode;
+		Name = "MEL";
+		Extensions = ( mel );
+		Language = "xcode.lang.mel";
+	}
+)

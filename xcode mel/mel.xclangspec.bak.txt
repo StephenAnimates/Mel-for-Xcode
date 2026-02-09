@@ -1,0 +1,183 @@
+(
+	{
+		Identifier = "xcode.lang.mel.identifier";
+		Syntax = {
+			StartChars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_";
+			Chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_";
+			Words = (
+				addAttr,
+				break,
+				case,
+				connectAttr,
+				duplicate,
+				else,
+				eval,
+				false,
+				for,
+				global,
+				if,
+				ikHandle,
+				in,
+				print,
+				proc,
+				return,
+				set,
+				setAttr,
+				select,
+				size,
+				source,
+				substring,
+				switch,
+				tokenize,
+				true,
+			);
+			Type = "xcode.syntax.keyword";
+			AltType = "xcode.syntax.identifier";
+		};
+	},
+	{
+		Identifier = "xcode.lang.mel";
+		Description = "Maya MEL Coloring";
+		BasedOn = "xcode.lang.simpleColoring";
+		IncludeInMenu = YES;
+		Name = MEL;
+		Syntax = {
+			Tokenizer = "xcode.lang.mel.lexer";
+			IncludeRules = (
+				"xcode.lang.string",
+				"xcode.lang.string.singlequote",
+				"xcode.lang.string.backquote",
+				"xcode.lang.number",
+				"xcode.lang.mel.comment",
+				"xcode.lang.mel.comment.singleline",
+			);
+			Type = "xcode.syntax.plain";
+		};
+	},
+	{
+		Identifier = "xcode.lang.mel.block";
+		Syntax = {
+			// handles nested blocks
+			Tokenizer = "xcode.lang.mel.lexer";
+			Start = "{";
+			End = "}";
+			Foldable = YES;
+			Recursive = YES;
+			IncludeRules = (
+				"xcode.lang.mel.proc",
+				xcode.lang.mel.variable",
+				"xcode.lang.mel.parenexpr",
+			);
+		};
+	},
+	{
+		Identifier = "xcode.lang.mel.proc";
+		Syntax = {
+			Tokenizer = "xcode.lang.mel.lexer";
+			Rules = (
+				"xcode.lang.mel.block",
+			);
+			Type = "xcode.syntax.definition.function";
+		};
+	},
+	{
+		Identifier = "xcode.lang.mel.comment.singleline";
+		Syntax = {
+			Start = "//";
+			end = "\n";
+			Foldable = NO;
+			IncludeRules = (
+				"xcode.lang.comment.mark",
+			);
+			Type = "xcode.syntax.comment.singleline";
+		};
+	},
+	{
+		Identifier = "xcode.lang.mel.lexer";
+		Syntax = {
+			IncludeRules = (
+				"xcode.lang.comment",
+				"xcode.lang.comment.singleline",
+				"xcode.lang.string",
+				"xcode.lang.character",
+				"xcode.lang.mel.identifier",
+				"xcode.lang.number",
+				"xcode.lang.mel.lexer.attribute",
+				"xcode.lang.mel.variable",
+			);
+		};
+	},
+	{
+		Identifier = "xcode.lang.mel.attribute";
+		Syntax = {
+			Tokenizer = "xcode.lang.c.lexer.attribute";
+			Rules = (
+				"xcode.lang.mel.parenexpr.attribute",
+			);
+			Type = "xcode.syntax.mel.attribute";
+		};
+	},
+	{
+		Identifier = "xcode.lang.mel.lexer.attribute";
+		Syntax = {
+			IncludeRules = (
+				"xcode.lang.string",
+				"xcode.lang.character",
+				"xcode.lang.completionplaceholder",
+				"xcode.lang.mel.identifier",
+				"xcode.lang.number",
+				"xcode.lang.mel.interestingOperators",
+				"xcode.lang.mel.parenexpr.attribute",
+			);
+		};
+	},
+	{
+		Identifier = "xcode.lang.mel.parenexpr.attribute";
+		Syntax = {
+			Tokenizer = "xcode.lang.mel.lexer.attribute";
+			Start = "-";
+			Recursive = YES;
+		};
+	},
+	{
+		Identifier = "xcode.lang.mel.variable.start";
+		Syntax = {
+			Tokenizer = "xcode.lang.mel.lexer";
+			Rules = (
+				"xcode.lang.mel.variable.symbol",
+			);
+		};
+	},
+	{
+		Identifier = "xcode.lang.mel.variable.symbol";
+		Syntax = {
+			Words = (
+				"$",
+			);
+			Type = "xcode.syntax.identifier.variable";
+		};
+	},
+	{
+		Identifier = "xcode.lang.mel.variable";
+		Syntax = {
+			Recursive = YES;
+			Tokenizer = "xcode.lang.mel.lexer";
+			Rules = (
+				"$",
+				"xcode.lang.mel.parenexpr",
+			);
+		};
+	},
+	{
+		Identifier = "xcode.lang.mel.parenexpr";
+		Syntax = {
+			Tokenizer = "xcode.lang.mel.lexer";
+			Start = "(";
+			End = ")";
+			Recursive = YES;
+			IncludeRules = (
+				"xcode.lang.mel.variable",
+			);
+		};
+	},
+)

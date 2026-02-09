@@ -9,6 +9,14 @@
 			<key>XCSourceEditorCommandDefinitions</key>
 			<array>
 				<dict>
+					<key>XCSourceEditorCommandName</key>
+					<string>Aim Constraint</string>
+					<key>XCSourceEditorCommandIdentifier</key>
+					<string>aimConstraint</string>
+					<key>XCSourceEditorCommandClassName</key>
+					<string>$(PRODUCT_MODULE_NAME).MelXcode</string>
+				</dict>
+				<dict>
 					<key>XCSourceEditorCommandClassName</key>
 					<string>$(PRODUCT_MODULE_NAME).SourceEditorCommand</string>
 					<key>XCSourceEditorCommandIdentifier</key>
